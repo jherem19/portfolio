@@ -10,7 +10,7 @@ import type { ProjectSummary } from "@/types/cms";
 type CaseStudy = Pick<ProjectSummary, "slug" | "title" | "short_description" | "cover_image" | "project_date">;
 
 export function HomeCaseStudies({ projects }: { projects: CaseStudy[] }) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(projects.length);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -22,6 +22,7 @@ export function HomeCaseStudies({ projects }: { projects: CaseStudy[] }) {
   const multiple = projects.length > 1;
   const activeIndex = index % Math.max(projects.length, 1);
   const active = projects[activeIndex];
+  const slides = multiple ? [...projects, ...projects, ...projects] : projects;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,17 +43,43 @@ export function HomeCaseStudies({ projects }: { projects: CaseStudy[] }) {
 
   const moveTo = useCallback((next: number) => {
     const track = trackRef.current;
-    const card = track?.children[next] as HTMLElement | undefined;
-    const first = track?.children[0] as HTMLElement | undefined;
-    if (track && card && first) track.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: reducedMotion ? "instant" : "smooth" });
-  }, [reducedMotion]);
+    const card = track?.children[multiple ? projects.length + next : next] as HTMLElement | undefined;
+    if (track && card) track.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2, behavior: reducedMotion ? "instant" : "smooth" });
+  }, [reducedMotion, multiple, projects.length]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || !projects.length) return;
+    const center = (i: number) => {
+      const card = track.children[i] as HTMLElement;
+      track.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2, behavior: "instant" });
+    };
+    center(multiple ? projects.length : 0);
+    const rebase = () => {
+      if (!multiple) return;
+      const middle = track.scrollLeft + track.clientWidth / 2;
+      let nearest = 0;
+      Array.from(track.children).forEach((child, i) => {
+        const card = child as HTMLElement;
+        const current = track.children[nearest] as HTMLElement;
+        if (Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle) < Math.abs(current.offsetLeft + current.offsetWidth / 2 - middle)) nearest = i;
+      });
+      if (nearest < projects.length || nearest >= projects.length * 2) center(projects.length + nearest % projects.length);
+    };
+    track.addEventListener("scrollend", rebase);
+    return () => track.removeEventListener("scrollend", rebase);
+  }, [multiple, projects.length]);
 
   const rotating = multiple && !paused && !hovered && !focused && !reducedMotion && visible && pageVisible;
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setTimeout(() => moveTo((activeIndex + 1) % projects.length), 6500);
+    const timer = window.setTimeout(() => {
+      const track = trackRef.current;
+      const card = track?.children[index + 1] as HTMLElement | undefined;
+      if (track && card) track.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2, behavior: "smooth" });
+    }, 6500);
     return () => window.clearTimeout(timer);
-  }, [rotating, activeIndex, projects.length, moveTo]);
+  }, [rotating, index, projects.length]);
 
   if (!active) return null;
 
@@ -79,21 +106,21 @@ export function HomeCaseStudies({ projects }: { projects: CaseStudy[] }) {
       <div className="home-case-track" ref={trackRef} tabIndex={0} aria-label="Scroll case studies horizontally" onScroll={() => {
         const track = trackRef.current;
         if (!track) return;
-        const first = track.children[0] as HTMLElement;
+        const center = track.scrollLeft + track.clientWidth / 2;
         let nearest = 0;
         let distance = Infinity;
-        projects.forEach((_, candidate) => {
+        slides.forEach((_, candidate) => {
           const card = track.children[candidate] as HTMLElement;
-          const delta = Math.abs(card.offsetLeft - first.offsetLeft - track.scrollLeft);
+          const delta = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
           if (delta < distance) { distance = delta; nearest = candidate; }
         });
         setIndex(nearest);
       }}>
-        {projects.map((project, slideIndex) => {
+        {slides.map((project, slideIndex) => {
           const displayTitle = project.title.split(/\s+[—–]\s+/)[0];
           return (
-      <div className="home-case-banner" data-active={slideIndex === activeIndex} key={`${project.slug}-${slideIndex}`} inert={slideIndex !== activeIndex} aria-hidden={slideIndex !== activeIndex}>
-        <div className="home-case-slide" role="group" aria-roledescription="slide" aria-label={`${slideIndex + 1} of ${projects.length}`}>
+      <div className="home-case-banner" data-active={slideIndex === index} key={`${project.slug}-${slideIndex}`} inert={slideIndex !== index} aria-hidden={slideIndex !== index}>
+        <div className="home-case-slide" role="group" aria-roledescription="slide" aria-label={`${slideIndex % projects.length + 1} of ${projects.length}`}>
           <div className="home-case-copy">
             <p className="home-case-eyebrow">Case study <span> / {project.project_date.slice(0, 4)}</span></p>
             <h2>{displayTitle}</h2>

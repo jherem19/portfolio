@@ -2296,3 +2296,10 @@ button, input, select, textarea, code, pre, kbd { font-family: var(--font-geist)
   .featured-editorial-card { clip-path: inset(0 round 18px); }
   .featured-editorial-blur, .featured-editorial-blur span { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
 }
+
+/* Center the current case and reveal its neighbors equally on both sides. */
+.home-case-frame.has-multiple .home-case-track { box-sizing: border-box; padding-inline: 9%; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.home-case-frame.has-multiple .home-case-track > .home-case-banner { flex-basis: 100%; scroll-snap-align: center; }
+.home-case-frame.has-multiple .home-case-track::after { display: none; }
+.home-case-frame.has-multiple > .home-case-controls { width: 91%; }
+@media (max-width: 900px) { .home-case-frame.has-multiple .home-case-track { padding-inline: 5%; } .home-case-frame.has-multiple > .home-case-controls { width: 95%; } }
