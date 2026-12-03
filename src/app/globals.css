@@ -2303,3 +2303,8 @@ button, input, select, textarea, code, pre, kbd { font-family: var(--font-geist)
 .home-case-frame.has-multiple .home-case-track::after { display: none; }
 .home-case-frame.has-multiple > .home-case-controls { width: 91%; }
 @media (max-width: 900px) { .home-case-frame.has-multiple .home-case-track { padding-inline: 5%; } .home-case-frame.has-multiple > .home-case-controls { width: 95%; } }
+
+/* All project covers share the CMS 1600 × 1200 (4:3) framing. */
+.admin-cover-canvas, .project-shell .project-cover, .featured-editorial-card { aspect-ratio: 4 / 3; }
+.home-case-banner .home-case-thumbnail { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; }
+.home-case-banner .home-case-thumbnail img { max-height: none; border-radius: 0; }

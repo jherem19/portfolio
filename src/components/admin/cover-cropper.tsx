@@ -30,11 +30,12 @@ export function CoverCropper({ image, onChange, x, y, zoom }: CoverCropperProps)
     <div className="admin-cover-cropper">
       <div
         className="admin-cover-canvas"
+        style={{ aspectRatio: "4 / 3", width: "100%" }}
         onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); reposition(event); }}
         onPointerMove={reposition}
         onPointerUp={(event) => event.currentTarget.releasePointerCapture(event.pointerId)}
       >
-        <Image alt="Project cover crop preview" draggable={false} fill sizes="700px" src={image} style={{ objectPosition: `${x}% ${y}%`, transform: `scale(${zoom / 100})` }} unoptimized />
+        <Image alt="Project cover crop preview" draggable={false} fill sizes="700px" src={image} style={{ objectFit: "cover", objectPosition: `${x}% ${y}%`, transform: `scale(${zoom / 100})` }} unoptimized />
         <span className="admin-cover-grid-lines" aria-hidden="true" />
         <span className="admin-cover-focus" aria-hidden="true" style={{ left: `${x}%`, top: `${y}%` }} />
         <p>Drag to reposition</p>

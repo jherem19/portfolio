@@ -105,7 +105,7 @@ export default async function Home() {
           <div className="services-detail-cta"><Link className="hero-cta hero-cta-primary" href="/services"><RollText text="Explore services" /> <ArrowRight aria-hidden="true" /></Link></div>
         </section>
 
-        <HomeCaseStudies projects={projects.filter(isCaseStudy).sort(compareCaseStudies).map(({ slug, title, short_description, cover_image, project_date }) => ({ slug, title, short_description, cover_image, project_date }))} />
+        <HomeCaseStudies projects={projects.filter(isCaseStudy).sort(compareCaseStudies).map(({ slug, title, short_description, cover_image, project_date, cover_position_x, cover_position_y, cover_zoom }) => ({ slug, title, short_description, cover_image, project_date, cover_position_x, cover_position_y, cover_zoom }))} />
 
         <section className="featured-section featured-showcase" id="work" aria-labelledby="work-title">
           <div className="showcase-layout">

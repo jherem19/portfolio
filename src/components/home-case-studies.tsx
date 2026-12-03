@@ -7,7 +7,7 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectSummary } from "@/types/cms";
 
-type CaseStudy = Pick<ProjectSummary, "slug" | "title" | "short_description" | "cover_image" | "project_date">;
+type CaseStudy = Pick<ProjectSummary, "slug" | "title" | "short_description" | "cover_image" | "project_date" | "cover_position_x" | "cover_position_y" | "cover_zoom">;
 
 export function HomeCaseStudies({ projects }: { projects: CaseStudy[] }) {
   const [index, setIndex] = useState(projects.length);
@@ -129,7 +129,7 @@ export function HomeCaseStudies({ projects }: { projects: CaseStudy[] }) {
 
           </div>
           <Link className="home-case-thumbnail" href={`/work/${project.slug}`} aria-label={`View ${displayTitle}`}>
-            <Image src={project.cover_image} alt={`${displayTitle} project preview`} width={720} height={480} sizes="(max-width: 640px) 85vw, 36vw" style={{ width: "100%", height: "auto" }} />
+            <Image src={project.cover_image} alt={`${displayTitle} project preview`} fill sizes="(max-width: 640px) 85vw, 36vw" style={{ objectFit: "cover", objectPosition: `${project.cover_position_x}% ${project.cover_position_y}%`, transform: `scale(${project.cover_zoom / 100})` }} />
           </Link>
         </div>
 
