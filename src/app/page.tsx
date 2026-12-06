@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Box, Clapperboard, Download, Mail, PenTool } from "lucide-react";
 
+import { FeaturedGallery } from "@/components/featured-gallery";
 import { FeaturedShowcase } from "@/components/featured-showcase";
 import { HeroProjectRotator } from "@/components/hero-project-rotator";
 import { HomeCaseStudies } from "@/components/home-case-studies";
@@ -119,6 +120,14 @@ export default async function Home() {
             </div>
             <FeaturedShowcase projects={featuredProjects} />
           </div>
+        </section>
+
+        <section className="featured-gallery-section" aria-labelledby="featured-gallery-title">
+          <div className="featured-gallery-heading">
+            <h2 id="featured-gallery-title">Selected work, in focus.</h2>
+            <p>A closer look at the products, identities and visual experiences I design.</p>
+          </div>
+          <FeaturedGallery projects={featuredProjects.slice(0, 11)} />
         </section>
 
         <section className="about-panel" id="about" aria-labelledby="about-title">
