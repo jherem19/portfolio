@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Box, Clapperboard, Download, Mail, PenTool } from "lucide-react";
 
 import { FeaturedGallery } from "@/components/featured-gallery";
-import { FeaturedShowcase } from "@/components/featured-showcase";
 import { HeroProjectRotator } from "@/components/hero-project-rotator";
 import { HomeCaseStudies } from "@/components/home-case-studies";
 import { isCaseStudy, compareCaseStudies } from "@/lib/case-studies";
@@ -108,26 +107,13 @@ export default async function Home() {
 
         <HomeCaseStudies projects={projects.filter(isCaseStudy).sort(compareCaseStudies).map(({ slug, title, short_description, cover_image, project_date, cover_position_x, cover_position_y, cover_zoom }) => ({ slug, title, short_description, cover_image, project_date, cover_position_x, cover_position_y, cover_zoom }))} />
 
-        <section className="featured-section featured-showcase" id="work" aria-labelledby="work-title">
-          <div className="showcase-layout">
-            <div className="showcase-copy">
-              <h2 id="work-title">Featured work.<br />Built to ship.</h2>
-              <p>Product interfaces, websites, visual systems, motion, and interactive 3D made for launches, releases, and evolving products.</p>
-              <div className="showcase-actions">
-                <Link className="hero-cta hero-cta-primary" href="/work"><RollText text="See all work" /></Link>
-                <Link className="hero-cta" href="/contact"><RollText text="Start a project" /></Link>
-              </div>
-            </div>
-            <FeaturedShowcase projects={featuredProjects} />
-          </div>
-        </section>
-
-        <section className="featured-gallery-section" aria-labelledby="featured-gallery-title">
+        <section className="featured-gallery-section" id="work" aria-labelledby="featured-gallery-title">
           <div className="featured-gallery-heading">
-            <h2 id="featured-gallery-title">Selected work, in focus.</h2>
+            <h2 id="featured-gallery-title">Featured work.</h2>
             <p>A closer look at the products, identities and visual experiences I design.</p>
           </div>
           <FeaturedGallery projects={featuredProjects.slice(0, 11)} />
+          <div className="services-detail-cta"><Link className="hero-cta hero-cta-primary" href="/work"><RollText text="See all work" /> <ArrowRight aria-hidden="true" /></Link></div>
         </section>
 
         <section className="about-panel" id="about" aria-labelledby="about-title">
