@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { Geist } from "next/font/google";
+import { DM_Serif_Display, Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { jsonLd } from "@/lib/json-ld";
 import { site } from "@/data/site";
 import { GlowHover } from "@/components/glow-hover";
-import { ScrollReveal } from "@/components/motion";
 import { SiteCursor } from "@/components/site-cursor";
 
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const dmSerif = DM_Serif_Display({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -73,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable, dmSerif.variable)}>
       <body>
         <script
           dangerouslySetInnerHTML={{
@@ -82,7 +82,6 @@ export default function RootLayout({
         />
         <SiteCursor />
         <GlowHover />
-        <ScrollReveal />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

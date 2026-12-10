@@ -30,7 +30,6 @@ export default function ContactPage() {
             <a href={`mailto:${site.email}`}><Mail aria-hidden="true" /><span>{site.email}</span></a>
             <p><Clock3 aria-hidden="true" /><span>UTC−3 · Replies within 1–2 business days</span></p>
             <p><MapPin aria-hidden="true" /><span>Chile · Working worldwide</span></p>
-            <div className="inquiry-availability"><span aria-hidden="true" /> Available for select projects</div>
           </aside>
         </div>
       </article>
