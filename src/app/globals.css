@@ -50,7 +50,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist);
-  --font-display: var(--font-dm-serif);
+  --font-display: var(--font-geist);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -2143,45 +2143,6 @@ button, input, select, textarea, code, pre, kbd { font-family: var(--font-geist)
  .article-recommendation-copy time { font-size: var(--type-caption); }
  .article-recommendation-image { border-radius: 10px; }
 }
-
-/* Deliberate visual corrections: a characterful display face, measured geometry,
-   higher reading contrast, and motion reserved for interactions that carry meaning. */
-:root {
-  --muted: light-dark(#60665f, #b7bcb7);
-  --muted-accessible: light-dark(#656b64, #c3c8c3);
-}
-
-:is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-dm-serif), Georgia, serif !important;
-  font-kerning: normal;
-}
-
-/* The home opens as a left-led editorial composition; the work mosaic is the
-   product proof, so the copy no longer sits in a centered template hero. */
-.portfolio-home .intro-section { align-items: flex-start; text-align: left; }
-.portfolio-home .intro-copy { margin-inline: 0; }
-.portfolio-home .intro-copy h1 { margin-inline: 0; }
-.portfolio-home .intro-lede { margin-left: 0; margin-right: 0; }
-.portfolio-home .intro-actions { justify-content: flex-start; }
-
-/* Cards use a quieter radius hierarchy; pills remain reserved for controls. */
-:is(.bento-card, .hero-lanyard-panel, .service-brief, .work-image, .three-d-card-image,
-  .side-project-card, .agency-engagements article, .inquiry-grid > a, .contact-card,
-  .featured-gallery-card, .featured-editorial-card, .home-case-banner, .project-cover,
-  .case-image img, .case-gallery img, .case-video video) { border-radius: 10px; }
-.featured-gallery-card { clip-path: inset(0 round 10px); }
-
-/* Ambient fields are atmospheric texture, not a collection of pulsing status dots. */
-.ambient-dot-field span,
-.ambient-dot-field span.is-mint { animation: none; opacity: .52; background: #d1d1d1; box-shadow: none; }
-
-/* Keep the reading layer at a reliable contrast on the dark canvas. */
-.portfolio-home :is(.intro-lede, .featured-gallery-heading p, .service-description,
-  .about-text, .contact-panel-copy, .hero-lanyard-caption) { color: var(--muted-accessible); }
-
-/* Scroll entry fades were removed globally; type-on, cursor proximity and the
-   interactive lanyard remain as the page's purposeful motion language. */
-[data-reveal] { opacity: 1 !important; translate: none !important; }
 @media (prefers-reduced-motion: reduce) { .article-recommendation-image img { transition: none; } }
 
 /* Fill the thumbnail column even when the source image has a smaller native width. */
@@ -2365,27 +2326,3 @@ button, input, select, textarea, code, pre, kbd { font-family: var(--font-geist)
 @media (max-width: 1000px) { .featured-gallery-row { display: contents; } .featured-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .featured-gallery-card { aspect-ratio: 4 / 3; } .featured-gallery-caption { opacity: 1; } }
 @media (max-width: 600px) { .featured-gallery-heading { grid-template-columns: 1fr; gap: 20px; } .featured-gallery { grid-template-columns: 1fr; gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { .featured-gallery-card, .featured-gallery-card img, .featured-gallery-caption { transition: none; } }
-
-/* Final design corrections. These rules intentionally come last so they remain
-   consistent across the responsive overrides above. */
-:root {
-  --muted: light-dark(#60665f, #b7bcb7);
-  --muted-accessible: light-dark(#656b64, #c3c8c3);
-}
-:is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-dm-serif), Georgia, serif !important; font-kerning: normal; }
-.portfolio-home .intro-section { align-items: flex-start; text-align: left; }
-.portfolio-home .intro-copy { margin-inline: 0; }
-.portfolio-home .intro-copy h1 { margin-inline: 0; }
-.portfolio-home .intro-lede { margin-left: 0; margin-right: 0; }
-.portfolio-home .intro-actions { justify-content: flex-start; }
-:is(.bento-card, .hero-lanyard-panel, .service-brief, .work-image, .three-d-card-image,
-  .side-project-card, .agency-engagements article, .inquiry-grid > a, .contact-card,
-  .featured-gallery-card, .featured-editorial-card, .home-case-banner, .project-cover,
-  .case-image img, .case-gallery img, .case-video video) { border-radius: 10px; }
-.featured-gallery-card { clip-path: inset(0 round 10px); }
-.bento-icons span, .service-option-index { font-family: var(--font-geist), sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .04em; }
-.service-option-index { color: #a38bd9; }
-.ambient-dot-field span, .ambient-dot-field span.is-mint { animation: none; opacity: .52; background: #d1d1d1; box-shadow: none; }
-.portfolio-home :is(.intro-lede, .featured-gallery-heading p, .service-description,
-  .about-text, .contact-panel-copy, .hero-lanyard-caption) { color: var(--muted-accessible); }
-[data-reveal] { opacity: 1 !important; translate: none !important; }

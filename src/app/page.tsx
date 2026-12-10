@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Box, Clapperboard, Download, Mail, PenTool } from "lucide-react";
 
 import { FeaturedGallery } from "@/components/featured-gallery";
 import { HeroProjectRotator } from "@/components/hero-project-rotator";
@@ -27,6 +27,7 @@ export default async function Home() {
       <div className="page-content">
         <section className="intro-section hero-bento-section" id="home">
           <div className="intro-copy hero-bento-top">
+            <p className="hero-availability"><span aria-hidden="true" /> Available for select projects</p>
             <h1><span className="hero-line">I design products</span><span className="hero-line"><em><Typewriter text="people remember." /></em></span></h1>
             <p className="intro-lede">I partner directly with founders and product owners across product UI, websites, visual identity, motion, ads, and interactive 3D—from one focused build to ongoing support.</p>
             <div className="intro-actions">
@@ -38,7 +39,7 @@ export default async function Home() {
           <ScrollCue />
           <div className="hero-bento">
             <article className="bento-card bento-disciplines">
-              <div className="bento-icons" aria-hidden="true"><span>UI</span><span>M</span><span>3D</span></div>
+              <div className="bento-icons" aria-hidden="true"><span><PenTool /></span><span><Clapperboard /></span><span><Box /></span></div>
               <div>
                 <h2>Design, motion &amp; 3D</h2>
                 <p>Product UI, websites, identity, motion and interactive 3D from one partner.</p>
@@ -87,12 +88,12 @@ export default async function Home() {
 
           <div className="services-list">
             {[
-              { href: "/services#project-fit", title: "Launch & redesign", summary: "UI, websites and brand systems, ready to launch." },
-              { href: "/services#engagement-options", title: "Ongoing design", summary: "A creative partner for your next releases." },
-              { href: "/services#relevant-work", title: "3D & motion", summary: "Interactive experiences and visuals in motion." },
+              { icon: PenTool, href: "/services#project-fit", title: "Launch & redesign", summary: "UI, websites and brand systems, ready to launch." },
+              { icon: Clapperboard, href: "/services#engagement-options", title: "Ongoing design", summary: "A creative partner for your next releases." },
+              { icon: Box, href: "/services#relevant-work", title: "3D & motion", summary: "Interactive experiences and visuals in motion." },
             ].map((service) => (
               <Link className="service-brief service-option" href={service.href} key={service.title}>
-                <div className="service-option-top"><span className="service-option-index" aria-hidden="true">{String(["A", "B", "C"][["Launch & redesign", "Ongoing design", "3D & motion"].indexOf(service.title)])}</span><span className="service-option-indicator"><ArrowUpRight aria-hidden="true" /></span></div>
+                <div className="service-option-top"><service.icon aria-hidden="true" /><span className="service-option-indicator"><ArrowUpRight aria-hidden="true" /></span></div>
                 <div className="service-brief-title">
                   <h3>{service.title}</h3>
                 </div>
